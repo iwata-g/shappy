@@ -1,7 +1,7 @@
 class Video < ApplicationRecord
   YOUTUBE_URL_REGEX = %r{
     \Ahttps?://(?:www\.|m\.)?
-    (?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/)|youtu\.be/)
+    (?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)
     ([a-zA-Z0-9_-]{11})(?:[?&].*)?\z
   }x
 
@@ -24,7 +24,7 @@ class Video < ApplicationRecord
     return nil unless youtube_video_id
 
     host = %w[img youtube com].join('.')
-    "https://#{host}/vi/#{youtube_video_id}/mqdefault.jpg"
+    "https://#{host}/vi/#{youtube_video_id}/hqdefault.jpg"
   end
 
   private

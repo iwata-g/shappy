@@ -1,0 +1,32 @@
+<article data-category="<%= video.category_tag %>"
+         class="bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-100 transition hover:shadow-md">
+  <%= link_to video.url, target: "_blank", rel: "noopener noreferrer", class: "block group" do %>
+    <div class="relative aspect-video bg-stone-900 overflow-hidden">
+      <% if video.thumbnail_url.present? %>
+        <%= image_tag video.thumbnail_url,
+              alt: "YouTube動画サムネイル",
+              loading: "lazy",
+              class: "w-full h-full object-cover group-hover:scale-105 transition duration-300" %>
+      <% end %>
+
+      <!-- 中央の再生アイコンオーバーレイ -->
+      <div class="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition flex items-center justify-center">
+        <div class="w-12 h-12 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+          <span class="text-base ml-0.5">▶</span>
+        </div>
+      </div>
+
+      <!-- 左上の感情タグバッジ -->
+      <div class="absolute top-3 left-3 shadow-xs">
+        <%= video_category_badge(video) %>
+      </div>
+    </div>
+
+    <div class="px-4 py-3 flex items-center justify-between text-xs text-stone-500">
+      <span class="font-medium text-stone-700 group-hover:text-amber-700 transition">
+        YouTubeで再生する ↗
+      </span>
+      <span><%= l(video.created_at, format: :short) rescue video.created_at.strftime('%Y/%m/%d') %></span>
+    </div>
+  <% end %>
+</article>
