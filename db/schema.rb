@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_29_223716) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_29_231257) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,4 +21,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_29_223716) do
     t.index ["token"], name: "index_rooms_on_token", unique: true
   end
 
+  create_table "videos", force: :cascade do |t|
+    t.bigint "room_id", null: false
+    t.string "url", null: false
+    t.integer "category_tag", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["room_id", "url"], name: "index_videos_on_room_id_and_url", unique: true
+    t.index ["room_id"], name: "index_videos_on_room_id"
+  end
+
+  add_foreign_key "videos", "rooms"
 end
