@@ -1,4 +1,5 @@
-<article data-category="<%= video.category_tag %>"
+<article id="<%= dom_id(video) %>"
+         data-category="<%= video.category_tag %>"
          data-video-filter-target="card"
          data-controller="video-player"
          data-video-player-video-id-value="<%= video.youtube_video_id %>"
