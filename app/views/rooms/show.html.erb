@@ -1,4 +1,3 @@
-<!-- 画面上部：「ホーム画面に追加してね」案内バナー -->
 <div class="bg-amber-100 border-b border-amber-200 px-4 py-3">
   <div class="max-w-md mx-auto flex items-start gap-2.5 text-amber-950">
     <span class="text-lg shrink-0 leading-none mt-0.5">📱</span>
@@ -9,18 +8,12 @@
 </div>
 
 <div class="max-w-md mx-auto px-5 pt-6 pb-16">
-  <!-- ヘッダー -->
   <header class="flex items-center justify-between mb-6">
     <%= link_to root_path, class: "inline-flex items-center gap-2 text-stone-800 hover:opacity-80 transition" do %>
-      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 text-xl shadow-xs">
-        🍀
-      </span>
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 text-xl shadow-xs">🍀</span>
       <span class="text-xl font-extrabold tracking-tight">shappy</span>
     <% end %>
-
-    <span class="text-xs font-medium text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full">
-      秘密の部屋
-    </span>
+    <span class="text-xs font-medium text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full">秘密の部屋</span>
   </header>
 
   <% if notice.present? %>
@@ -29,43 +22,35 @@
       <span><%= notice %></span>
     </div>
   <% end %>
-
-  <!-- 秘密のURL共有カード -->
-  <section class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 mb-6">
-    <h1 class="text-base font-bold text-stone-800 mb-1">
-      🔑 この部屋の秘密のURL
-    </h1>
+  <section data-controller="clipboard" class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 mb-6">
+    <h1 class="text-base font-bold text-stone-800 mb-1">🔑 この部屋の秘密のURL</h1>
     <p class="text-xs text-stone-500 leading-relaxed mb-3">
       このURLを知っている人だけが動画をストック・閲覧できます。大切な人にLINEなどで共有しましょう。
     </p>
 
-    <div class="flex items-center gap-2">
-      <input
-        id="room-url-input"
-        type="text"
-        readonly
-        value="<%= room_url(@room) %>"
-        class="w-full rounded-xl bg-stone-50 border border-stone-200 px-3 py-2.5 text-xs text-stone-600 focus:outline-none select-all"
-      >
-      <button
-        type="button"
-        onclick="navigator.clipboard.writeText(document.getElementById('room-url-input').value); this.textContent = 'コピー済!'; setTimeout(() => { this.textContent = 'コピー'; }, 2000);"
-        class="shrink-0 rounded-xl bg-amber-400 hover:bg-amber-500 active:scale-[0.98] px-4 py-2.5 text-xs font-bold text-stone-900 shadow-xs transition cursor-pointer"
-      >
-        コピー
+    <input data-clipboard-target="source" type="text" readonly value="<%= room_url(@room) %>"
+           class="w-full rounded-xl bg-stone-50 border border-stone-200 px-3 py-2.5 text-xs text-stone-600 focus:outline-none select-all mb-3">
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button type="button" data-clipboard-target="button" data-action="click->clipboard#copy"
+              class="flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 active:scale-[0.98] px-4 py-3 text-xs font-bold text-stone-900 shadow-xs transition cursor-pointer">
+        <span data-clipboard-target="label">📋 URLをコピー</span>
       </button>
+
+      <% line_text = "shappyの秘密の部屋を作ったよ！落ち込んだ時や笑いたい時に開いてみてね🍀\n#{room_url(@room)}" %>
+      <%= link_to "https://line.me{ERB::Util.url_encode(line_text)}",
+            target: "_blank", rel: "noopener noreferrer",
+            class: "flex items-center justify-center gap-1.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:scale-[0.98] px-4 py-3 text-xs font-bold text-white shadow-xs transition" do %>
+        <span>💬 LINEで送る</span>
+      <% end %>
     </div>
   </section>
 
-  <!-- 動画一覧プレースホルダー（次週以降でフォーム・一覧を実装） -->
   <section class="bg-white/80 rounded-3xl p-8 border border-stone-100 text-center">
     <div class="text-3xl mb-3">🎬</div>
-    <h2 class="text-sm font-bold text-stone-700 mb-1">
-      まだ動画がストックされていません
-    </h2>
+    <h2 class="text-sm font-bold text-stone-700 mb-1">まだ動画がストックされていません</h2>
     <p class="text-xs text-stone-500 leading-relaxed">
-      お気に入りのYouTube動画を追加して、<br>
-      いつでも笑顔になれるアルバムを作りましょう。
+      お気に入りのYouTube動画を追加して、<br>いつでも笑顔になれるアルバムを作りましょう。
     </p>
   </section>
 </div>
