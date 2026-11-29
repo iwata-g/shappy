@@ -18,3 +18,4 @@ ja:
   videos:
     create:
       notice: "動画をストックしました！🎬"
+      duplicate: "この動画はすでにこの部屋にストックされています！"
