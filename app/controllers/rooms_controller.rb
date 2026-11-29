@@ -1,6 +1,8 @@
 class RoomsController < ApplicationController
   def show
     @room = Room.find_by!(token: params[:token])
+    @video = @room.videos.new
+    @videos = @room.videos.order(created_at: :desc)
   end
 
   def create

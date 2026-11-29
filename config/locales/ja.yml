@@ -1,4 +1,20 @@
 ja:
+  activerecord:
+    attributes:
+      video:
+        url: "YouTubeのURL"
+        category_tag: "感情タグ"
+    errors:
+      models:
+        video:
+          attributes:
+            url:
+              blank: "を入力してください"
+              taken: "はすでにこの部屋にストックされています"
+              invalid: "は正しいYouTubeのURL形式で入力してください"
   rooms:
     create:
       notice: "秘密の部屋を作成しました！"
+  videos:
+    create:
+      notice: "動画をストックしました！🎬"
