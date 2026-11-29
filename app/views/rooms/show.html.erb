@@ -22,10 +22,99 @@
       <span><%= notice %></span>
     </div>
   <% end %>
-  <section data-controller="clipboard" class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 mb-6">
-    <h1 class="text-base font-bold text-stone-800 mb-1">🔑 この部屋の秘密のURL</h1>
+  <!-- 動画ストック投稿フォーム -->
+  <section class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100 mb-6">
+    <h1 class="text-base font-bold text-stone-800 mb-1">🎬 動画をストックする</h1>
+    <p class="text-xs text-stone-500 leading-relaxed mb-4">
+      YouTubeのURLを貼り付けて、今の気持ちや贈りたい感情タグをタップするだけ！
+    </p>
+
+    <% if @video.errors.any? %>
+      <div class="mb-4 rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700">
+        <ul class="list-disc list-inside space-y-1 font-medium">
+          <% @video.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: [@room, @video], local: true, class: "space-y-4" do |f| %>
+      <div data-controller="clearable-input">
+        <%= f.label :url, "YouTubeのURL", class: "block text-xs font-bold text-stone-700 mb-1.5" %>
+        <div class="relative">
+          <%= f.url_field :url,
+                data: { clearable_input_target: "input", action: "input->clearable-input#toggle" },
+                placeholder: "https://youtu.be... または ://youtube.com...",
+                required: true,
+                class: "w-full rounded-xl bg-stone-50 border border-stone-200 pl-3.5 pr-10 py-3 text-sm text-stone-800 placeholder:text-stone-400 focus:border-amber-400 focus:bg-white focus:outline-none transition" %>
+          <button type="button"
+                  data-clearable-input-target="button"
+                  data-action="click->clearable-input#clear"
+                  aria-label="入力をクリア"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-600 flex items-center justify-center text-xs font-bold transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <span class="block text-xs font-bold text-stone-700 mb-2">感情タグを選ぶ</span>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="cursor-pointer">
+            <%= f.radio_button :category_tag, "hilarious", class: "peer sr-only" %>
+            <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-stone-200 bg-stone-50 py-3 px-2 text-center transition peer-checked:border-amber-400 peer-checked:bg-amber-50 peer-checked:shadow-xs">
+              <span class="text-2xl mb-1">🤣</span>
+              <span class="text-xs font-bold text-stone-800">爆笑</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <%= f.radio_button :category_tag, "healing", class: "peer sr-only" %>
+            <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-stone-200 bg-stone-50 py-3 px-2 text-center transition peer-checked:border-emerald-400 peer-checked:bg-emerald-50 peer-checked:shadow-xs">
+              <span class="text-2xl mb-1">🌿</span>
+              <span class="text-xs font-bold text-stone-800">癒やし</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <%= f.radio_button :category_tag, "moving", class: "peer sr-only" %>
+            <div class="flex flex-col items-center justify-center rounded-2xl border-2 border-stone-200 bg-stone-50 py-3 px-2 text-center transition peer-checked:border-rose-400 peer-checked:bg-rose-50 peer-checked:shadow-xs">
+              <span class="text-2xl mb-1">🥹</span>
+              <span class="text-xs font-bold text-stone-800">感動</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <%= f.submit "✨ この動画をストックする",
+            class: "w-full py-3.5 px-6 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-[0.98] text-stone-900 font-bold text-sm shadow-sm transition cursor-pointer" %>
+    <% end %>
+  </section>
+  <!-- ストック状況プレビュー（次のIssueでサムネイルカード一覧を実装） -->
+  <section class="bg-white/80 rounded-3xl p-6 border border-stone-100 text-center mb-6">
+    <% if @videos.any? %>
+      <div class="text-2xl mb-2">🎉</div>
+      <h2 class="text-sm font-bold text-stone-800 mb-1">
+        現在 <span class="text-amber-600 text-base"><%= @videos.count %></span> 本の動画がストックされています
+      </h2>
+      <p class="text-xs text-stone-500">
+        次のステップでサムネイル一覧＆感情フィルターが表示されます！
+      </p>
+    <% else %>
+      <div class="text-3xl mb-2">📭</div>
+      <h2 class="text-sm font-bold text-stone-700 mb-1">まだ動画がストックされていません</h2>
+      <p class="text-xs text-stone-500 leading-relaxed">
+        上のフォームからYouTubeのURLを貼って、<br>最初の1本を追加してみましょう！
+      </p>
+    <% end %>
+  </section>
+
+  <!-- 秘密のURL共有カード -->
+  <section data-controller="clipboard" class="bg-white rounded-3xl p-5 shadow-sm border border-amber-100">
+    <h2 class="text-sm font-bold text-stone-800 mb-1">🔑 この部屋の秘密のURL</h2>
     <p class="text-xs text-stone-500 leading-relaxed mb-3">
-      このURLを知っている人だけが動画をストック・閲覧できます。大切な人にLINEなどで共有しましょう。
+      大切な人にLINEやURLで共有して、一緒に動画をストックしよう。
     </p>
 
     <input data-clipboard-target="source" type="text" readonly value="<%= room_url(@room) %>"
@@ -45,13 +134,5 @@
         <span>💬 LINEで送る</span>
       <% end %>
     </div>
-  </section>
-
-  <section class="bg-white/80 rounded-3xl p-8 border border-stone-100 text-center">
-    <div class="text-3xl mb-3">🎬</div>
-    <h2 class="text-sm font-bold text-stone-700 mb-1">まだ動画がストックされていません</h2>
-    <p class="text-xs text-stone-500 leading-relaxed">
-      お気に入りのYouTube動画を追加して、<br>いつでも笑顔になれるアルバムを作りましょう。
-    </p>
   </section>
 </div>
