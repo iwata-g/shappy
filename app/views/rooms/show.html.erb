@@ -38,7 +38,7 @@
       </button>
 
       <% line_text = "shappyの秘密の部屋を作ったよ！落ち込んだ時や笑いたい時に開いてみてね🍀\n#{room_url(@room)}" %>
-      <%= link_to "https://line.me{ERB::Util.url_encode(line_text)}",
+      <%= link_to "https://line.me{ERB::Util.url_encode(room_url(@room))}&text=#{ERB::Util.url_encode("shappyの秘密の部屋を作ったよ！落ち込んだ時や笑いたい時に開いてみてね🍀")}",
             target: "_blank", rel: "noopener noreferrer",
             class: "flex items-center justify-center gap-1.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:scale-[0.98] px-4 py-3 text-xs font-bold text-white shadow-xs transition" do %>
         <span>💬 LINEで送る</span>
