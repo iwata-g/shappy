@@ -91,20 +91,63 @@
             class: "w-full py-3.5 px-6 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-[0.98] text-stone-900 font-bold text-sm shadow-sm transition cursor-pointer" %>
     <% end %>
   </section>
-  <!-- ストック動画カード一覧 -->
-  <section class="mb-6">
+  <!-- ストック動画カード一覧（感情タグ動的フィルタリング） -->
+  <section data-controller="video-filter" class="mb-6">
     <div class="flex items-center justify-between mb-3 px-1">
       <h2 class="text-sm font-bold text-stone-800">
         🎞️ ストックされた動画
       </h2>
       <span class="text-xs font-bold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">
-        <%= @videos.count %>本
+        全<%= @videos.count %>本
       </span>
     </div>
 
     <% if @videos.any? %>
+      <!-- 感情タグフィルタータブ -->
+      <div role="tablist" aria-label="感情タグフィルター" class="grid grid-cols-4 gap-1.5 mb-4">
+        <button type="button"
+                role="tab"
+                data-video-filter-target="tab"
+                data-category="all"
+                data-action="click->video-filter#select"
+                class="rounded-xl border border-stone-800 bg-stone-800 text-white py-2 px-1 text-xs font-bold transition cursor-pointer">
+          ✨ すべて
+        </button>
+        <button type="button"
+                role="tab"
+                data-video-filter-target="tab"
+                data-category="hilarious"
+                data-action="click->video-filter#select"
+                class="rounded-xl border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 py-2 px-1 text-xs font-bold transition cursor-pointer">
+          🤣 爆笑
+        </button>
+        <button type="button"
+                role="tab"
+                data-video-filter-target="tab"
+                data-category="healing"
+                data-action="click->video-filter#select"
+                class="rounded-xl border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 py-2 px-1 text-xs font-bold transition cursor-pointer">
+          🌿 癒やし
+        </button>
+        <button type="button"
+                role="tab"
+                data-video-filter-target="tab"
+                data-category="moving"
+                data-action="click->video-filter#select"
+                class="rounded-xl border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 py-2 px-1 text-xs font-bold transition cursor-pointer">
+          🥹 感動
+        </button>
+      </div>
+
       <div class="space-y-4">
         <%= render @videos %>
+      </div>
+
+      <div data-video-filter-target="emptyMessage"
+           class="hidden bg-white/80 rounded-3xl p-8 border border-stone-100 text-center">
+        <div class="text-2xl mb-2">🔍</div>
+        <p class="text-xs font-bold text-stone-700 mb-1">この感情タグの動画はまだありません</p>
+        <p class="text-xs text-stone-500">別のタブを選ぶか、上のフォームから追加してみましょう！</p>
       </div>
     <% else %>
       <div class="bg-white/80 rounded-3xl p-8 border border-stone-100 text-center">
