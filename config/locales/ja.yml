@@ -1,0 +1,4 @@
+ja:
+  rooms:
+    create:
+      notice: "秘密の部屋を作成しました！"

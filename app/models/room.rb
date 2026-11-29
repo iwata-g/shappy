@@ -3,6 +3,10 @@ class Room < ApplicationRecord
 
   validates :token, presence: true, uniqueness: true
 
+  def to_param
+    token
+  end
+
   private
 
   def set_token
