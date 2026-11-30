@@ -252,3 +252,20 @@
 ## 12. ER図
 
 - **スクリーンショットのURL**：https://gyazo.com/2eca2097de3875ba824d76b7869d874b
+
+---
+
+## 13. 技術的工夫・設計と品質担保（MVP実装）
+
+### 1. 責務分離によるクリーンな設計（PORO / Service オブジェクト）
+- **YouTube URL解析ロジックの切り出し（`YoutubeUrlParser`）**：通常（`watch?v=`）・短縮（`youtu.be/`）・ショート（`shorts/`）・埋め込み（`embed/`）・ライブ（`live/`）の各形式から11文字の動画IDを抽出・正規化する処理を PORO へ分離。
+- **ユースケース処理の切り出し（`Videos::CreateService`）**：同一ルーム内の重複動画検出と新規登録を Service オブジェクトへ集約し、Controller と Model の肥大化を防止。
+
+### 2. Stimulus によるストレスフリーな UI/UX
+- **非同期投稿 ＆ 重複時の過去投稿ジャンプ**：同一動画IDの重複登録を JSON レスポンスで検知し、ページリロードなしで「👇 過去の投稿へジャンプ」ボタンを表示。タップすると対象動画カードへスムーズスクロールし、一時ハイライト表示で視認性を確保。
+- **カード内埋め込み再生 ＆ 感情タグ動的フィルタリング**：プライバシー強化モード（`youtube-nocookie.com`）でのカード内再生と、リロードなしのジャンル別プレイリスト切り替えを実装。
+
+### 3. 自動テスト・静的解析・N+1対策による品質保証
+- **RSpec + FactoryBot + SimpleCov**：モデル単体テスト（Model Spec）および一連のユーザーフロー結合テスト（Request Spec）を実装（21 examples / ラインカバレッジ 88.18%）。
+- **Bullet による N+1 クエリ検出**：`development` / `test` 環境で Bullet を有効化し、RSpec 実行時に N+1 や不要な Eager Loading が発生しないことを自動検証。
+- **GitHub Actions CI**：PR・Push 時に `RuboCop` と `RSpec`（PostgreSQL サービス連携）を自動実行。
