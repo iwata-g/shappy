@@ -33,6 +33,13 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  if Bullet.enable?
+    config.before(:each) { Bullet.start_request }
+    config.after(:each) do
+      Bullet.perform_out_of_channel_notifications if Bullet.notification?
+      Bullet.end_request
+    end
+  end
   config.before(:each, type: :request) do
     host! 'localhost'
   end

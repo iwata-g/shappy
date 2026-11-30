@@ -11,7 +11,7 @@ RSpec.describe 'Rooms', type: :request do
   describe 'GET /rooms/:token' do
     it 'ストック済み動画を含めて正常に表示されること' do
       room = create(:room)
-      create(:video, room: room, category_tag: :healing)
+      create_list(:video, 3, room: room, category_tag: :healing)
       get room_path(room)
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('🌿 癒やし')
